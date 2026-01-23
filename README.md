@@ -46,21 +46,6 @@ Rodrigo Seraquive
 
 2. Genere la tabla en MYSQL para esta información
 
-    ```sql
-   sql
-   CREATE DATABASE IF NOT EXISTS taller_estudiantes;
-   USE taller_estudiantes;
-
-   CREATE TABLE IF NOT EXISTS estudiantes (
-       id INT AUTO_INCREMENT PRIMARY KEY,
-       nombre VARCHAR(50) NOT NULL,
-       edad INT NOT NULL,
-       calificacion DECIMAL(5,2) NOT NULL,
-       genero CHAR(1) NOT NULL,
-       fecha_registro TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-   );
-   ```
-
    Figura 2
 
    <img width="1291" height="850" alt="image" src="https://github.com/user-attachments/assets/73aa23f1-59fd-4671-9b9a-2df3e4edc412" />
