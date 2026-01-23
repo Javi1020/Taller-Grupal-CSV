@@ -52,6 +52,26 @@ Rodrigo Seraquive
 
    Mediante la herramienta MySQL Workbench se procedio a generar la tabla **estudiante** con los respectivos atributos definiendo la clave primaria con su respectivo dominio para cada uno.
 
+3. Elabore un programa que inyecte los datos del archivo CSV a la base de datos
+
+   Para la resolución de este ejercicio primero creamos nuestra **case class** la cual me permitira definir los atributos en base a nuestro csv, los cuales estarán definidos de acuerdo a su respectivo tipo de dato.
+
+   Figura 3
+
+   <img width="1427" height="950" alt="image" src="https://github.com/user-attachments/assets/e21a7cbb-2c01-4a4a-8ce8-8135d5325fb1" />
+
+   ```codigo
+   package semana12.basedatos
+
+   case class Estudiante(
+                      nombre: String,
+                      edad: Int,
+                      calificacion: Double,
+                      genero: Char
+                      )
+   ```
+
+
 
 
 
