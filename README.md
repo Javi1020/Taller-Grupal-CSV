@@ -52,6 +52,21 @@ Rodrigo Seraquive
 
    Mediante la herramienta MySQL Workbench se procedio a generar la tabla **estudiante** con los respectivos atributos definiendo la clave primaria con su respectivo dominio para cada uno.
 
+   ```sql
+   sql
+   CREATE DATABASE IF NOT EXISTS taller_estudiantes;
+   USE taller_estudiantes;
+
+   CREATE TABLE IF NOT EXISTS estudiantes (
+       id INT AUTO_INCREMENT PRIMARY KEY,
+       nombre VARCHAR(50) NOT NULL,
+       edad INT NOT NULL,
+       calificacion DECIMAL(5,2) NOT NULL,
+       genero CHAR(1) NOT NULL,
+       fecha_registro TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+   );
+   ```
+
 3. Elabore un programa que inyecte los datos del archivo CSV a la base de datos
 
    Para la resolución de este ejercicio primero creamos nuestra **case class** la cual me permitira definir los atributos en base a nuestro csv, los cuales estarán definidos de acuerdo a su respectivo tipo de dato.
