@@ -183,6 +183,81 @@ Los datos obtenidos del CSV son insertados en la tabla *estudiantes* utilizando 
    }
    ```
 
+Código completo
+
+   ```codigo
+   import java.sql.{Connection, DriverManager, PreparedStatement, ResultSet}
+   import scala.io.Source
+   import java.io.File
+
+   object TallerEstudiantes {
+
+     val url = "jdbc:mysql://localhost:3306/taller_estudiantes?useSSL=false&serverTimezone=UTC"
+     val user = "root"
+     val password = "PWDBest123#"
+
+     val RUTA_CSV = "C:/ruta/al/archivo/estudiantes.csv"
+
+  
+
+     def main(args: Array[String]): Unit = {
+       val estudiantes = leerCSV(RUTA_CSV)
+       insertarEstudiantes(estudiantes)
+       val todos = obtenerTodos()
+       todos.foreach(println)
+     }
+
+     def leerCSV(ruta: String): List[Estudiante] = {
+       val source = Source.fromFile(ruta)
+       val estudiantes = source.getLines().toList.tail.map { linea =>
+         val c = linea.split(",")
+         Estudiante(c(0), c(1).toInt, c(2).toDouble, c(3).charAt(0))
+       }
+       source.close()
+       estudiantes
+     }
+
+     def insertarEstudiantes(estudiantes: List[Estudiante]): Unit = {
+       val conn = DriverManager.getConnection(url, user, password)
+       val sql = "INSERT INTO estudiantes (nombre, edad, calificacion, genero) VALUES (?, ?, ?, ?)"
+       val ps = conn.prepareStatement(sql)
+
+     estudiantes.foreach { e =>
+       ps.setString(1, e.nombre)
+       ps.setInt(2, e.edad)
+       ps.setDouble(3, e.calificacion)
+       ps.setString(4, e.genero.toString)
+       ps.addBatch()
+     }
+
+     ps.executeBatch()
+     ps.close()
+     conn.close()
+   }
+
+   def obtenerTodos(): List[Estudiante] = {
+    val conn = DriverManager.getConnection(url, user, password)
+    val stmt = conn.createStatement()
+    val rs = stmt.executeQuery("SELECT nombre, edad, calificacion, genero FROM estudiantes")
+
+     var lista = List[Estudiante]()
+     while (rs.next()) {
+       lista = Estudiante(
+         rs.getString("nombre"),
+         rs.getInt("edad"),
+         rs.getDouble("calificacion"),
+         rs.getString("genero").charAt(0)
+       ) :: lista
+     }
+
+      rs.close()
+      stmt.close()
+      conn.close()
+      lista.reverse
+     }
+   }
+   ```
+
    Consulta y visualización de los datos
 
 Finalmente, se realizó una consulta para verificar que los datos fueron almacenados correctamente en la base de datos.
