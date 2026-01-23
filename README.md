@@ -65,7 +65,7 @@ Rodrigo Seraquive
 
    <img width="1291" height="850" alt="image" src="https://github.com/user-attachments/assets/73aa23f1-59fd-4671-9b9a-2df3e4edc412" />
 
-   De manera opcional mediante la herramienta MySQL Workbench se procedio a generar la tabla **estudiante** con los respectivos atributos definiendo la clave primaria con su respectivo dominio para cada uno.
+   Mediante la herramienta MySQL Workbench se procedio a generar la tabla **estudiante** con los respectivos atributos definiendo la clave primaria con su respectivo dominio para cada uno.
 
    ```sql
    CREATE TABLE IF NOT EXISTS estudiantes (
@@ -93,14 +93,19 @@ Rodrigo Seraquive
    ```sql
    SHOW TABLES;
    ```
+
+   Figura 3
+
+   <img width="1288" height="865" alt="image" src="https://github.com/user-attachments/assets/33f3d51e-cf77-4be8-83b3-7c4ccfd86376" />
+
    
    Con esta consulta se confirma que la tabla fue creada correctamente dentro de la base de datos taller_estudiantes
 
-3. Elabore un programa que inyecte los datos del archivo CSV a la base de datos
+4. Elabore un programa que inyecte los datos del archivo CSV a la base de datos
 
    Para la resolución de este ejercicio primero creamos nuestra **case class** la cual me permitira definir los atributos en base a nuestro csv, los cuales estarán definidos de acuerdo a su respectivo tipo de dato.
 
-   Figura 3
+   Figura 4
 
    <img width="1427" height="950" alt="image" src="https://github.com/user-attachments/assets/e21a7cbb-2c01-4a4a-8ce8-8135d5325fb1" />
 
@@ -255,7 +260,7 @@ Finalmente, se realizó una consulta para verificar que los datos fueron almacen
    SELECT * FROM estudiantes;
    ```
 
-   Figura 4
+   Figura 5
 
    <img width="1021" height="438" alt="image" src="https://github.com/user-attachments/assets/b7fa6bfa-81a3-4a41-a579-bc94e60da882" />
 
