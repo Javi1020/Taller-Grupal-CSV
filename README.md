@@ -138,7 +138,7 @@ El programa lee el archivo CSV línea por línea, omitiendo el encabezado, y con
    }
    ```
 
-    Inserción de datos en MySQL
+Inserción de datos en MySQL
 
 Los datos obtenidos del CSV son insertados en la tabla *estudiantes* utilizando PreparedStatement, lo cual permite una inserción segura y eficiente.
 
