@@ -122,19 +122,36 @@ Se configuró la conexión a la base de datos MySQL utilizando *JDBC*, especific
 El programa lee el archivo CSV línea por línea, omitiendo el encabezado, y convierte cada fila en un objeto de tipo Estudiante.
 
    ```codigo
-   def leerCSV(ruta: String): List[Estudiante] = {
-     val source = Source.fromFile(ruta)
-     val estudiantes = source.getLines().toList.tail.map { linea =>
-        val campos = linea.split(",")
+    def leerCSV(rutaArchivo: String): List[Estudiante] = {
+    try {
+      println(s"   Leyendo: $rutaArchivo")
+      val source = Source.fromFile(rutaArchivo, "UTF-8")
+      val lineas = source.getLines().toList
+      source.close()
+
+      if (lineas.isEmpty) {
+        throw new Exception("El archivo CSV está vacío")
+      }
+
+      // Saltar encabezado y procesar datos
+      lineas.tail.map { linea =>
+        val campos = linea.split(",").map(_.trim)
+        if (campos.length != 4) {
+          throw new Exception(s"Línea mal formada: $linea")
+        }
+
         Estudiante(
-         campos(0),
-         campos(1).toInt,
-         campos(2).toDouble,
-         campos(3).charAt(0)
-       )
-     }
-     source.close()
-     estudiantes
+          id = None,
+          nombre = campos(0),
+          edad = campos(1).toInt,
+          calificacion = campos(2).toDouble,
+          genero = campos(3)
+        )
+      }
+    } catch {
+      case e: Exception =>
+        throw new Exception(s"Error al leer CSV: ${e.getMessage}")
+    }
    }
    ```
 
