@@ -96,17 +96,6 @@ Rodrigo Seraquive
    
    Con esta consulta se confirma que la tabla fue creada correctamente dentro de la base de datos taller_estudiantes
 
-   Ahora se realiza la Consulta de los registros almacenados
-
-Finalmente, se ejecutó una consulta para visualizar todos los registros contenidos en la tabla *estudiantes*, verificando que la estructura y los datos sean correctos.
-
-   ```sql
-   SELECT * FROM estudiantes;
-   ```
-
-<img width="1021" height="438" alt="image" src="https://github.com/user-attachments/assets/b7fa6bfa-81a3-4a41-a579-bc94e60da882" /> 
-
-
 3. Elabore un programa que inyecte los datos del archivo CSV a la base de datos
 
    Para la resolución de este ejercicio primero creamos nuestra **case class** la cual me permitira definir los atributos en base a nuestro csv, los cuales estarán definidos de acuerdo a su respectivo tipo de dato.
@@ -265,6 +254,10 @@ Finalmente, se realizó una consulta para verificar que los datos fueron almacen
    ```sql
    SELECT * FROM estudiantes;
    ```
+
+   Figura 4
+
+   <img width="1021" height="438" alt="image" src="https://github.com/user-attachments/assets/b7fa6bfa-81a3-4a41-a579-bc94e60da882" />
 
    **Resultados obtenidos**
 
